@@ -272,3 +272,61 @@ movement PlayerToFight {
 movement BossToFight {
     walk_left
 }
+
+// Paid-for flag only needs to last while in this room (temp flags clear on map load)
+const FLAG_PAID_FOR_STRONGEST_HINT = FLAG_TEMP_1
+const STRONGEST_HINT_COST = 2500
+
+script Rogue_Battle_Boss0_StrongestHint
+{
+    lock
+    faceplayer
+
+    if(flag(FLAG_PAID_FOR_STRONGEST_HINT))
+    {
+        bufferspeciesname(STR_VAR_1, VAR_ROGUE_SPECIAL_ENCOUNTER_DATA2)
+        msgbox(format("Have you forgotten already?\pThe Leader's strongest Pokémon is {STR_VAR_1}."))
+        release
+        end
+    }
+
+    call(Rogue_IsGlitchModeGymLeadersActive)
+    if(var(VAR_RESULT) == YES)
+    {
+        msgbox(format("I gaze into the future, but…\nit's all static and noise…\pThis Leader is beyond even my sight."))
+        release
+        end
+    }
+
+    msgbox(format("Hehehe…\nI see the future of those who challenge this Gym.\pFor a small fee, I could tell you which Pokémon the Leader holds most dear…"))
+
+    showmoneybox(0, 0)
+    msgbox(format("Their strongest Pokémon, for ¥2500?"), MSGBOX_YESNO)
+
+    if(var(VAR_RESULT) == YES)
+    {
+        checkconstantmoney(STRONGEST_HINT_COST)
+        if(var(VAR_RESULT) == YES)
+        {
+            removeconstantmoney(STRONGEST_HINT_COST)
+            updatemoneybox
+            playse(SE_SHOP)
+            waitse
+
+            setflag(FLAG_PAID_FOR_STRONGEST_HINT)
+            bufferspeciesname(STR_VAR_1, VAR_ROGUE_SPECIAL_ENCOUNTER_DATA2)
+            msgbox(format("Hehehe… thank you.\pThe Leader's strongest Pokémon is {STR_VAR_1}."))
+        }
+        else
+        {
+            msgbox(format("Your pockets are lighter than my fee…\nCome back when they're heavier."))
+        }
+    }
+    else
+    {
+        msgbox(format("Hehehe… the future will find you either way."))
+    }
+
+    hidemoneybox
+    release
+}

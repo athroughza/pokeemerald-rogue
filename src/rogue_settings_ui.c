@@ -54,6 +54,7 @@ extern const u8 gText_DifficultyOverLvl[];
 extern const u8 gText_DifficultyEVGain[];
 extern const u8 gText_DifficultyOverworldMons[];
 extern const u8 gText_DifficultyBagWipe[];
+extern const u8 gText_DifficultyPerfectIVs[];
 extern const u8 gText_DifficultySwitchMode[];
 
 extern const u8 gText_DifficultyTrainers[];
@@ -420,6 +421,21 @@ static u8 const* const sText_DifficultySwitchModeDesc[] =
 };
 
 
+const u8 sText_DifficultyPerfectIVsDescOff[] = _(
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}"
+    "{PKMN} have their normal IVs."
+);
+const u8 sText_DifficultyPerfectIVsDescOn[] = _(
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}"
+    "Gives all {PKMN}, including Trainer {PKMN},\n"
+    "perfect IVs (31 in every stat)."
+);
+static u8 const* const sText_DifficultyPerfectIVsDesc[] = 
+{
+    sText_DifficultyPerfectIVsDescOff,
+    sText_DifficultyPerfectIVsDescOn,
+};
+
 const u8 sText_DifficultyBagWipeDescOff[] = _(
     "{COLOR GREEN}{SHADOW LIGHT_GREEN}"
     "You can take all Meta-Progression\n"
@@ -522,6 +538,7 @@ enum
     MENUITEM_MENU_TOGGLE_DIVERSE_TRAINERS,
     MENUITEM_MENU_TOGGLE_AFFECTION,
     MENUITEM_MENU_TOGGLE_RELEASE_MONS,
+    MENUITEM_MENU_TOGGLE_PERFECT_IVS,
 
     MENUITEM_MENU_TOGGLE_TRAINER_ROGUE,
     MENUITEM_MENU_TOGGLE_TRAINER_KANTO,
@@ -763,6 +780,13 @@ static const struct MenuEntry sOptionMenuItems[] =
     {
         .itemName = gText_DifficultyOverworldMons,
         .MULTI_DESC(sText_DifficultyOverworldMonsDesc),
+        .processInput = Toggle_ProcessInput,
+        .drawChoices = Toggle_DrawChoices
+    },
+    [MENUITEM_MENU_TOGGLE_PERFECT_IVS] = 
+    {
+        .itemName = gText_DifficultyPerfectIVs,
+        .MULTI_DESC(sText_DifficultyPerfectIVsDesc),
         .processInput = Toggle_ProcessInput,
         .drawChoices = Toggle_DrawChoices
     },
@@ -1132,6 +1156,7 @@ static const struct MenuEntries sOptionMenuEntries[SUBMENUITEM_COUNT] =
             MENUITEM_MENU_TOGGLE_RELEASE_MONS,
             MENUITEM_MENU_TOGGLE_OVER_LVL,
             MENUITEM_MENU_TOGGLE_EV_GAIN,
+            MENUITEM_MENU_TOGGLE_PERFECT_IVS,
 #ifdef ROGUE_EXPANSION
             MENUITEM_MENU_TOGGLE_AFFECTION,
 #endif
@@ -2453,6 +2478,9 @@ static u8 GetMenuItemValue(u8 menuItem)
     case MENUITEM_MENU_TOGGLE_EV_GAIN:
         return Rogue_GetConfigToggle(CONFIG_TOGGLE_EV_GAIN);
 
+    case MENUITEM_MENU_TOGGLE_PERFECT_IVS:
+        return Rogue_GetConfigToggle(CONFIG_TOGGLE_PERFECT_IVS);
+
     case MENUITEM_MENU_TOGGLE_OVERWORLD_MONS:
         return Rogue_GetConfigToggle(CONFIG_TOGGLE_OVERWORLD_MONS);
 
@@ -2615,6 +2643,10 @@ static void SetMenuItemValue(u8 menuItem, u8 value)
 
     case MENUITEM_MENU_TOGGLE_EV_GAIN:
         Rogue_SetConfigToggle(CONFIG_TOGGLE_EV_GAIN, value);
+        break;
+
+    case MENUITEM_MENU_TOGGLE_PERFECT_IVS:
+        Rogue_SetConfigToggle(CONFIG_TOGGLE_PERFECT_IVS, value);
         break;
 
     case MENUITEM_MENU_TOGGLE_OVERWORLD_MONS:

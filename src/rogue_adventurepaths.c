@@ -124,6 +124,7 @@ static void BufferTypeAdjective(u8 type);
 static void GeneratePath(struct AdvPathSettings* pathSettings);
 static void GenerateFloorLayout(struct Coords8 currentCoords, struct AdvPathSettings* pathSettings);
 static void GenerateRoomPlacements(struct AdvPathSettings* pathSettings);
+static void GetPathStartSpawnCoords(u8* outX, u8* outY);
 static void GenerateRoomInstance(u8 roomId, u8 roomType);
 static u8 CountRoomConnections(u8 mask);
 
@@ -733,8 +734,12 @@ static void GenerateRoomPlacements(struct AdvPathSettings* pathSettings)
         validEncounterList[validEncounterCount++] = ADVPATH_ROOM_HONEY_TREE;
 
     // Mysterious Sign
+    // Disabled: the gym type is now shown by a sign at the path start, and the team hints are sold by an NPC in the gym itself.
+    // The chance roll is kept so the RNG sequence (and therefore seeded path layouts) is unchanged.
     if(gRogueRun.gameRules.adventureGenerator != ADV_GENERATOR_GAUNTLET && GetPathGenerationDifficulty() < ROGUE_ELITE_START_DIFFICULTY && RogueRandomChance(40, 0))
-        validEncounterList[validEncounterCount++] = ADVPATH_ROOM_SIGN;
+    {
+        //validEncounterList[validEncounterCount++] = ADVPATH_ROOM_SIGN;
+    }
 
     // Shrine (Gauntlet will always offer this encounter)
     if((gRogueRun.gameRules.adventureGenerator == ADV_GENERATOR_GAUNTLET) || GetPathGenerationDifficulty() == gRogueRun.shrineSpawnDifficulty)
@@ -1679,6 +1684,15 @@ void RogueAdv_ApplyAdventureMetatiles()
         }
     }
 
+    // Clear the tile for the gym type sign (left of the spawn point, see RogueAdv_ModifyObjectEvents)
+    // so it never sits on top of a bush/tree; any tree split by this is cleaned up below
+    if(gRogueAdvPath.roomCount != 0)
+    {
+        u8 signX, signY;
+        GetPathStartSpawnCoords(&signX, &signY);
+        MapGridSetMetatileIdAt(signX - 1 + MAP_OFFSET, signY + MAP_OFFSET, METATILE_GeneralHub_SandPath_Centre);
+    }
+
     // Apply mountain outline
     {
         u32 layerIndex;
@@ -1969,6 +1983,34 @@ static void ApplyCurrentNodeWarp(struct WarpData *warp)
     }
 }
 
+// Where the player appears at the start of a fresh path (left of the first column of rooms)
+static void GetPathStartSpawnCoords(u8* outX, u8* outY)
+{
+    u8 i, x, y;
+    u8 minY = (u8)-1;
+    u8 maxY = 0;
+
+    x = 0;
+    y = 0;
+
+    for(i = 0; i < gRogueAdvPath.roomCount; ++i)
+    {
+        // Count if in first column
+        if(gRogueAdvPath.rooms[i].coords.x == gRogueAdvPath.pathLength - 1)
+        {
+            // Move coords into world space
+            x = ROOM_TO_WARP_X(gRogueAdvPath.rooms[i].coords.x);
+            y = ROOM_TO_WARP_Y(gRogueAdvPath.rooms[i].coords.y);
+
+            minY = min(minY, y);
+            maxY = max(maxY, y);
+        }
+    }
+
+    *outX = x - 2;
+    *outY = minY + (maxY - minY) / 2;
+}
+
 u8 RogueAdv_OverrideNextWarp(struct WarpData *warp)
 {
     // Should already be set correctly for RogueAdv_WarpLastInteractedRoom
@@ -1988,30 +2030,11 @@ u8 RogueAdv_OverrideNextWarp(struct WarpData *warp)
         if(freshPath || gRogueRun.adventureRoomId == ADVPATH_INVALID_ROOM_ID)
         {
             // Warp to initial start line
-            // find start/end coords
-            u8 i, x, y;
-            u8 minY = (u8)-1;
-            u8 maxY = 0;
+            u8 x, y;
+            GetPathStartSpawnCoords(&x, &y);
 
-            x = 0;
-            y = 0;
-
-            for(i = 0; i < gRogueAdvPath.roomCount; ++i)
-            {
-                // Count if in first column
-                if(gRogueAdvPath.rooms[i].coords.x == gRogueAdvPath.pathLength - 1)
-                {
-                    // Move coords into world space
-                    x = ROOM_TO_WARP_X(gRogueAdvPath.rooms[i].coords.x); 
-                    y = ROOM_TO_WARP_Y(gRogueAdvPath.rooms[i].coords.y);
-
-                    minY = min(minY, y);
-                    maxY = max(maxY, y);
-                }
-            }
-
-            warp->x = x - 2;
-            warp->y = minY + (maxY - minY) / 2;
+            warp->x = x;
+            warp->y = y;
         }
         else
         {
@@ -2033,6 +2056,7 @@ u8 RogueAdv_OverrideNextWarp(struct WarpData *warp)
 }
 
 extern const u8 Rogue_AdventurePaths_InteractRoom[];
+extern const u8 Rogue_AdventurePaths_GymSign[];
 
 void RogueAdv_ModifyObjectEvents(struct MapHeader *mapHeader, struct ObjectEventTemplate *objectEvents, u8* objectEventCount, u8 objectEventCapacity)
 {
@@ -2071,6 +2095,32 @@ void RogueAdv_ModifyObjectEvents(struct MapHeader *mapHeader, struct ObjectEvent
         else
         {
             DebugPrintf("WARNING: Cannot add adventure path object %d (out of range %d)", writeIdx, objectEventCapacity);
+        }
+    }
+
+    // Upcoming gym type sign, placed just left of (behind) the start-of-path spawn point so it never blocks a path
+    if(gRogueAdvPath.roomCount != 0)
+    {
+        if(writeIdx < objectEventCapacity)
+        {
+            GetPathStartSpawnCoords(&x, &y);
+
+            objectEvents[writeIdx].localId = writeIdx;
+            objectEvents[writeIdx].graphicsId = OBJ_EVENT_GFX_SMALL_SIGN;
+            objectEvents[writeIdx].x = x - 1;
+            objectEvents[writeIdx].y = y;
+            objectEvents[writeIdx].elevation = 3;
+            objectEvents[writeIdx].trainerType = TRAINER_TYPE_NONE;
+            objectEvents[writeIdx].movementType = MOVEMENT_TYPE_NONE;
+            objectEvents[writeIdx].trainerRange_berryTreeId = 0;
+            objectEvents[writeIdx].flagId = 0;
+            objectEvents[writeIdx].script = Rogue_AdventurePaths_GymSign;
+
+            ++writeIdx;
+        }
+        else
+        {
+            DebugPrintf("WARNING: Cannot add adventure path gym sign %d (out of range %d)", writeIdx, objectEventCapacity);
         }
     }
 

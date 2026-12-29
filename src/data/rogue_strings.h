@@ -103,6 +103,7 @@ const u8 gText_DifficultyModeActive[] = _("{COLOR LIGHT_BLUE}{SHADOW BLUE}Active
 const u8 gText_DifficultyExpAll[] = _("Exp. All");
 const u8 gText_DifficultyOverLvl[] = _("Over Level");
 const u8 gText_DifficultyEVGain[] = _("EV Gain");
+const u8 gText_DifficultyPerfectIVs[] = _("Perfect IVs");
 const u8 gText_DifficultyOverworldMons[] = _("Visible Wild {PKMN}");
 const u8 gText_DifficultyBagWipe[] = _("Fresh Start");
 const u8 gText_DifficultySwitchMode[] = _("Switch Mode");

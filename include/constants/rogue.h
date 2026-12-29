@@ -571,7 +571,8 @@
 #define CONFIG_TOGGLE_TRAINER_PALDEA        18
 #define CONFIG_TOGGLE_TRAINER_GEN10_PLACEHOLDER     19
 #endif
-#define CONFIG_TOGGLE_COUNT                 20
+#define CONFIG_TOGGLE_PERFECT_IVS           20 // All mons (player and trainers/wild) have 31 IVs in every stat
+#define CONFIG_TOGGLE_COUNT                 21
 #define CONFIG_TOGGLE_BYTE_COUNT            (1 + CONFIG_TOGGLE_COUNT / 8)
 
 // CONFIG_RANGE_

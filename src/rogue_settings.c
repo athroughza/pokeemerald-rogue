@@ -181,6 +181,7 @@ static bool8 IsDifficultyToggle(u16 elem)
     case CONFIG_TOGGLE_DIVERSE_TRAINERS:
     case CONFIG_TOGGLE_AFFECTION:
     case CONFIG_TOGGLE_RELEASE_MONS:
+    case CONFIG_TOGGLE_PERFECT_IVS:
         return TRUE;
     }
 
@@ -440,6 +441,7 @@ static void Rogue_ResetToDefaults(bool8 difficultySettingsOnly)
     Rogue_SetConfigToggle(CONFIG_TOGGLE_AFFECTION, TRUE);
     Rogue_SetConfigToggle(CONFIG_TOGGLE_RELEASE_MONS, FALSE);
     Rogue_SetConfigToggle(CONFIG_TOGGLE_DIVERSE_TRAINERS, FALSE);
+    Rogue_SetConfigToggle(CONFIG_TOGGLE_PERFECT_IVS, FALSE); // Harder than every preset, so it is never required by one (turning it on never lowers the reward difficulty)
 
     // Set these all to the lowest
     Rogue_SetConfigRange(CONFIG_RANGE_TRAINER_LVL, DIFFICULTY_LEVEL_EASY);

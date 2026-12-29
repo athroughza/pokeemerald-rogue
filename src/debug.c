@@ -2296,6 +2296,11 @@ static void DebugAction_RogueUtil_NextDifficulty(u8 taskId)
 
         Rogue_PushPopup_NewBadgeGet(Rogue_GetCurrentDifficulty());
         Rogue_SetCurrentDifficulty(Rogue_GetCurrentDifficulty() + 1);
+
+        // Mirror what winning a boss battle does (see Rogue_Battle_EndTrainerBattle)
+        FlagClear(FLAG_ROGUE_MYSTERIOUS_SIGN_KNOWN);
+        VarSet(VAR_ROGUE_DIFFICULTY, Rogue_GetCurrentDifficulty());
+
         EnableRivalEncounterIfRequired();
         RogueAdv_Debug_ForceRegenerateAdventurePaths();
     }

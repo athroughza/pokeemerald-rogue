@@ -808,6 +808,18 @@ void Rogue_ClearCharms(void)
     Rogue_RemoveCharmsFromBag();
 }
 
+// Puts the type of the upcoming Gym/boss into VAR_ROGUE_SPECIAL_ENCOUNTER_DATA1 (read by Rogue_Boss_BufferTypeHint)
+void Rogue_BufferUpcomingBossType(void)
+{
+    u8 difficulty = Rogue_GetCurrentDifficulty();
+    u8 type = TYPE_NONE;
+
+    if(difficulty < ROGUE_MAX_BOSS_COUNT)
+        type = Rogue_GetTrainerTypeAssignment(gRogueRun.bossTrainerNums[difficulty]);
+
+    VarSet(VAR_ROGUE_SPECIAL_ENCOUNTER_DATA1, type);
+}
+
 void Rogue_ClearCurses(void)
 {
     Rogue_RemoveCursesFromBag();

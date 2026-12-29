@@ -189,6 +189,7 @@ gSpecials::
 	def_special Rogue_ChooseMiniBossRewardMons
 	def_special Rogue_ClearCharmsAndCurses
 	def_special Rogue_ClearCharms
+	def_special Rogue_BufferUpcomingBossType
 	def_special Rogue_ClearCurses
 	def_special Rogue_IsRoamerActive
 	def_special Rogue_BufferRoamerName

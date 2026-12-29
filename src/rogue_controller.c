@@ -1220,6 +1220,66 @@ static void ModifyExistingMonToCustomMon(u32 customMonId, struct Pokemon* mon)
         SetMonData(mon, MON_DATA_NICKNAME, text);
 }
 
+// Perfect IVs difficulty setting: every mon in a run (the player's, wild and trainer mons) has 31 IVs in every stat
+static bool8 ArePerfectIVsActive(void)
+{
+    return Rogue_IsRunActive() && Rogue_GetConfigToggle(CONFIG_TOGGLE_PERFECT_IVS);
+}
+
+void Rogue_ApplyPerfectIVsIfRequired(struct Pokemon* mon)
+{
+    if(ArePerfectIVsActive())
+    {
+        u32 i, value, current;
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        bool8 changed = FALSE;
+        bool8 keepHiddenPowerType = FALSE;
+
+        if(species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+            return;
+
+        // Hidden Power's type comes from whether each IV is odd or even (e.g. trainer sets tune their IVs for it).
+        // To keep that type, use 31 for odd IVs and 30 for even ones instead of a flat 31
+        for(i = 0; i < MAX_MON_MOVES; ++i)
+        {
+            if(GetMonData(mon, MON_DATA_MOVE1 + i) == MOVE_HIDDEN_POWER)
+            {
+                keepHiddenPowerType = TRUE;
+                break;
+            }
+        }
+
+        for(i = 0; i < NUM_STATS; ++i)
+        {
+            current = GetMonData(mon, MON_DATA_HP_IV + i);
+
+            if(keepHiddenPowerType && (current % 2) == 0)
+                value = MAX_PER_STAT_IVS - 1;
+            else
+                value = MAX_PER_STAT_IVS;
+
+            if(current != value)
+            {
+                SetMonData(mon, MON_DATA_HP_IV + i, &value);
+                changed = TRUE;
+            }
+        }
+
+        if(changed)
+            CalculateMonStats(mon);
+    }
+}
+
+static void ApplyPerfectIVsToParty(struct Pokemon* party, u8 count)
+{
+    if(ArePerfectIVsActive())
+    {
+        u8 i;
+        for(i = 0; i < count; ++i)
+            Rogue_ApplyPerfectIVsIfRequired(&party[i]);
+    }
+}
+
 void Rogue_ModifyCaughtMon(struct Pokemon *mon)
 {
     if(Rogue_IsRunActive())
@@ -1280,7 +1340,10 @@ void Rogue_ModifyCaughtMon(struct Pokemon *mon)
                 SetMonData(mon, MON_DATA_HP_IV + i, &value);
             }
         }
-    
+
+        // Perfect IVs difficulty setting overrides any IV adjustments above
+        Rogue_ApplyPerfectIVsIfRequired(mon);
+
         // Increment catch counter for in route mons
         {
             u16 species = GetMonData(mon, MON_DATA_SPECIES);
@@ -4806,6 +4869,9 @@ static void BeginRogueRun(void)
     RogueQuest_OnTrigger(QUEST_TRIGGER_RUN_START);
 
 
+    // Perfect IVs difficulty setting applies to the party brought into the run
+    ApplyPerfectIVsToParty(gPlayerParty, PARTY_SIZE);
+
     Rogue_AddPartySnapshot(-1);
 
     if(Rogue_ShouldDisableMainQuests())
@@ -5905,6 +5971,28 @@ void Rogue_OnSetWarpData(struct WarpData *warp)
                     VarSet(VAR_ROGUE_SPECIAL_ENCOUNTER_DATA, trainerNum);
                     VarSet(VAR_ROGUE_SPECIAL_ENCOUNTER_DATA1, Rogue_GetTrainerTypeAssignment(trainerNum));
 
+                    // Work out the strongest Pokémon (by BST) in the boss's team, for the hint NPC in the gym
+                    // (same approach the old Mysterious Sign encounter used; seed is restored below)
+                    {
+                        u8 i;
+                        u16 strongestSpecies = SPECIES_NONE;
+
+                        SetupTrainerBattleInternal(trainerNum);
+                        Rogue_CreateTrainerParty(trainerNum, gEnemyParty, PARTY_SIZE, TRUE);
+
+                        for(i = 0; i < PARTY_SIZE; ++i)
+                        {
+                            u16 species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
+                            if(species != SPECIES_NONE)
+                            {
+                                if(strongestSpecies == SPECIES_NONE || RoguePokedex_GetSpeciesBST(species) > RoguePokedex_GetSpeciesBST(strongestSpecies))
+                                    strongestSpecies = species;
+                            }
+                        }
+
+                        VarSet(VAR_ROGUE_SPECIAL_ENCOUNTER_DATA2, strongestSpecies);
+                    }
+
                     // Restore seed so it's predictable and we can reliably generate gym team in other encounters
                     gRngRogueValue = gRogueLocal.rngSeedToRestore;
                     break;
@@ -6813,6 +6901,10 @@ void Rogue_Battle_TrainerTeamReady(void)
         CalculateEnemyPartyCount();
     }
 
+    // Perfect IVs setting applies to trainers too, regardless of difficulty
+    ApplyPerfectIVsToParty(gPlayerParty, PARTY_SIZE);
+    ApplyPerfectIVsToParty(gEnemyParty, PARTY_SIZE);
+
     // Can restore the seed now
     gRngRogueValue = gRogueLocal.rngSeedToRestore;
     gRngValue = gRogueLocal.rngToRestore;
@@ -7683,6 +7775,10 @@ void Rogue_PreBattleSetup(void)
         for(i = 0; i < size; ++i)
             SwapMonItems(i, Random() % size, gPlayerParty);
     }
+
+    // Wild mons are already generated at this point (trainer parties are handled in Rogue_Battle_TrainerTeamReady)
+    ApplyPerfectIVsToParty(gPlayerParty, PARTY_SIZE);
+    ApplyPerfectIVsToParty(gEnemyParty, PARTY_SIZE);
 }
 
 bool8 Rogue_OverrideTrainerItems(u16* items)
@@ -8765,6 +8861,8 @@ void Rogue_ModifyGiveMon(struct Pokemon* mon)
             }
         }
     }
+
+    Rogue_ApplyPerfectIVsIfRequired(mon);
 
     // Clear popup data on catch
     mon->rogueExtraData.lastPopupLevel = GetMonData(mon, MON_DATA_LEVEL) - 1;
