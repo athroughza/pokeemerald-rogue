@@ -6532,6 +6532,54 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         ICON(AbsolMega, 0),
         .isMegaEvolution = TRUE,
     },
+
+    [SPECIES_ABSOL_MEGA_Z] =
+    {
+        .baseHP        = 65,
+        .baseAttack    = 154,
+        .baseDefense   = 60,
+        .baseSpeed     = 151,
+        .baseSpAttack  = 75,
+        .baseSpDefense = 60,
+        .types = { TYPE_DARK, TYPE_GHOST },
+        .catchRate = 30,
+        .expYield = 198,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = 35,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = { EGG_GROUP_FIELD, EGG_GROUP_FIELD },
+        .bodyColor = BODY_COLOR_BLACK,
+        .noFlip = TRUE,
+        .speciesName = _("Absol"),
+        .cryId = CRY_ABSOL_MEGA,
+        .natDexNum = NATIONAL_DEX_ABSOL,
+        .categoryName = _("Disaster"),
+        .height = 12,
+        .pokemonScale = 301,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .footprint = gMonFootprint_Absol,
+        .abilities = { ABILITY_SHARPNESS, ABILITY_SHARPNESS, ABILITY_SHARPNESS },
+        .weight = 490,
+        .description = POKEDEX_DESC_STRING(
+            "Using fur that it has made into sharp,\n"
+            "clawlike shapes, it cuts down foes with\n"
+            "a single blow. This is an act of kindness\n"
+            "to keep them from suffering."),
+        FRONT_PIC(AbsolMegaZ, 64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_AbsolMegaZ,
+        BACK_PIC(AbsolMegaZ, 64, 64),
+        .backPicYOffset = 0,
+        PALETTES(AbsolMegaZ),
+        ICON(AbsolMegaZ, 0),
+        .formSpeciesIdTable = sAbsolFormSpeciesIdTable,
+        .formChangeTable = sAbsolFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
 #endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_ABSOL
 

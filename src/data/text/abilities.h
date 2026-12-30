@@ -309,6 +309,8 @@ static const u8 sFireManeDescription[] = _("Ups Fire-type moves.");
 
 static const u8 sForecastPriorityDescription[] = _("Weather moves go first.");
 static const u8 sDragonFlyDescription[] = _("Dragon moves are Bug +STAB.");
+static const u8 sAuraGuardDescription[] = _("Halves damage from contact.");
+static const u8 sSpecialOrderDescription[] = _("Raises Sp. Atk on entry.");
 
 #if B_EXPANDED_ABILITY_NAMES == TRUE
 const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
@@ -634,6 +636,8 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     
     [ABILITY_FORECAST_PRIORITY] = _("Instant Forecast"),
     [ABILITY_DRAGON_FLY] = _("Dragon Fly"),
+    [ABILITY_AURA_GUARD] = _("Aura Guard"),
+    [ABILITY_SPECIAL_ORDER] = _("Special Order"),
 };
 #else   // 12 characters
 const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
@@ -959,6 +963,8 @@ const u8 gAbilityNames[ABILITIES_COUNT][ABILITY_NAME_LENGTH + 1] =
     
     [ABILITY_FORECAST_PRIORITY] = _("Instant Forecast"),
     [ABILITY_DRAGON_FLY] = _("Dragon Fly"),
+    [ABILITY_AURA_GUARD] = _("Aura Guard"),
+    [ABILITY_SPECIAL_ORDER] = _("Special Order"),
 };
 #endif
 
@@ -1285,4 +1291,6 @@ const u8 *const gAbilityDescriptionPointers[ABILITIES_COUNT] =
 
     [ABILITY_FORECAST_PRIORITY] = sForecastPriorityDescription,
     [ABILITY_DRAGON_FLY] = sDragonFlyDescription,
+    [ABILITY_AURA_GUARD] = sAuraGuardDescription,
+    [ABILITY_SPECIAL_ORDER] = sSpecialOrderDescription,
 };

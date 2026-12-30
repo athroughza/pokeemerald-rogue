@@ -2584,6 +2584,55 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         ICON(Golisopod, 2),
         .footprint = gMonFootprint_Golisopod,
         LEARNSETS(Golisopod),
+        .formSpeciesIdTable = sGolisopodFormSpeciesIdTable,
+        .formChangeTable = sGolisopodFormChangeTable,
+    },
+
+    [SPECIES_GOLISOPOD_MEGA] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 150,
+        .baseDefense   = 175,
+        .baseSpeed     = 40,
+        .baseSpAttack  = 70,
+        .baseSpDefense = 120,
+        .types = { TYPE_BUG, TYPE_STEEL },
+        .expYield = 186,
+        .catchRate = 45,
+        .evYield_Defense = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = { EGG_GROUP_BUG, EGG_GROUP_WATER_3 },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Golisopod"),
+        .cryId = CRY_GOLISOPOD,
+        .natDexNum = NATIONAL_DEX_GOLISOPOD,
+        .categoryName = _("Hard Scale"),
+        .pokemonScale = 261,
+        .pokemonOffset = 1,
+        .trainerScale = 334,
+        .trainerOffset = 4,
+        .footprint = gMonFootprint_Golisopod,
+        .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_TOUGH_CLAWS, ABILITY_TOUGH_CLAWS },
+        .weight = 1480,
+        .height = 23,
+        .description = POKEDEX_DESC_STRING(
+            "It uses four of its arms to fiercely\n"
+            "assail its foes. Once they've been pushed\n"
+            "to the brink of defeat, it finishes them\n"
+            "off with the arms it kept hidden."),
+        FRONT_PIC(GolisopodMega, 64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_GolisopodMega,
+        BACK_PIC(GolisopodMega, 64, 64),
+        .backPicYOffset = 4,
+        PALETTES(GolisopodMega),
+        ICON(GolisopodMega, 2),
+        .formSpeciesIdTable = sGolisopodFormSpeciesIdTable,
+        .formChangeTable = sGolisopodFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FAMILY_WIMPOD
 
@@ -4518,6 +4567,8 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
             "than a container-its artificial heart\n"
             "is the actual life-form."),
     },
+
+
 #endif //P_FAMILY_MAGEARNA
 
 #if P_FAMILY_MARSHADOW
@@ -4818,6 +4869,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .footprint = gMonFootprint_Zeraora,
         LEARNSETS(Zeraora),
     },
+
 #endif //P_FAMILY_ZERAORA
 
 #if P_FAMILY_MELTAN

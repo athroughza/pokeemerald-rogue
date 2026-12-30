@@ -365,7 +365,7 @@ int main(int argc, char* argv[])
 					if (gSpeciesInfo[s].formChangeTable[i].method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM)
 					{
 						u16 itemId = gSpeciesInfo[s].formChangeTable[i].param1;
-						megaItemToSpecies[itemId - ITEM_VENUSAURITE] = s;
+						megaItemToSpecies[itemId - ITEM_VENUSAURITE] = gSpeciesInfo[s].formChangeTable[i].targetSpecies; // mega form (tables can be shared by several megas)
 					}
 					++i;
 				}

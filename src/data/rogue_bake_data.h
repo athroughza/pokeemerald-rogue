@@ -10865,7 +10865,7 @@ const struct RogueSpeciesBakedData gRogueBake_SpeciesData[NUM_SPECIES] =
 	{
 		.eggSpecies = 1551,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 768,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1552] =
@@ -10907,7 +10907,7 @@ const struct RogueSpeciesBakedData gRogueBake_SpeciesData[NUM_SPECIES] =
 	{
 		.eggSpecies = 1557,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 65664,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1558] =
@@ -10921,14 +10921,14 @@ const struct RogueSpeciesBakedData gRogueBake_SpeciesData[NUM_SPECIES] =
 	{
 		.eggSpecies = 1559,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 32768,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1560] =
 	{
 		.eggSpecies = 1560,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 258,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1561] =
@@ -10963,7 +10963,7 @@ const struct RogueSpeciesBakedData gRogueBake_SpeciesData[NUM_SPECIES] =
 	{
 		.eggSpecies = 1565,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 320,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1566] =
@@ -10991,28 +10991,28 @@ const struct RogueSpeciesBakedData gRogueBake_SpeciesData[NUM_SPECIES] =
 	{
 		.eggSpecies = 1569,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 49152,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1570] =
 	{
 		.eggSpecies = 1570,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 33792,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1571] =
 	{
 		.eggSpecies = 1571,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 33792,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1572] =
 	{
 		.eggSpecies = 1572,
 		.evolutionCount = 0,
-		.evolutionChainTypeFlags = 1,
+		.evolutionChainTypeFlags = 33792,
 		.evolutionChainTypeFlags_Revised = 1,
 	},
 	[1573] =
@@ -70762,14 +70762,21 @@ const u16 gRogueBake_FormItems[] =
 	1050,
 	1052,
 	1053,
+	1054,
 	1057,
 	1058,
 	1059,
+	1060,
 	1061,
+	1062,
+	1063,
 	1064,
 	1065,
 	1066,
+	1067,
 	1069,
+	1070,
+	1071,
 	1072,
 };
 const u16 gRogueBake_FormItems_Count = ARRAY_COUNT(gRogueBake_FormItems);
@@ -70777,20 +70784,20 @@ const u16 gRogueBake_FormItems_Count = ARRAY_COUNT(gRogueBake_FormItems);
 
 const u16 gRogueBake_MegaItemToSpecies[ITEMS_COUNT - ITEM_VENUSAURITE] =
 {
-	[0] = 1489,
-	[1] = 1491,
-	[2] = 1491,
-	[3] = 1490,
+	[0] = 906,
+	[1] = 907,
+	[2] = 908,
+	[3] = 909,
 	[4] = 910,
 	[5] = 911,
 	[6] = 912,
 	[7] = 913,
-	[8] = 1496,
+	[8] = 914,
 	[9] = 915,
 	[10] = 916,
 	[11] = 917,
 	[12] = 918,
-	[13] = 920,
+	[13] = 919,
 	[14] = 920,
 	[15] = 921,
 	[16] = 922,
@@ -71528,24 +71535,24 @@ const u16 gRogueBake_MegaItemToSpecies[ITEMS_COUNT - ITEM_VENUSAURITE] =
 	[748] = 0,
 	[749] = 1549,
 	[750] = 1550,
-	[751] = 0,
+	[751] = 1551,
 	[752] = 0,
 	[753] = 0,
-	[754] = 1555,
+	[754] = 1554,
 	[755] = 1555,
 	[756] = 1556,
-	[757] = 0,
+	[757] = 1557,
 	[758] = 1558,
-	[759] = 0,
-	[760] = 0,
+	[759] = 1559,
+	[760] = 1560,
 	[761] = 1561,
 	[762] = 1563,
 	[763] = 1564,
-	[764] = 0,
+	[764] = 1565,
 	[765] = 0,
 	[766] = 1568,
-	[767] = 0,
-	[768] = 0,
+	[767] = 1569,
+	[768] = 1572,
 	[769] = 1573,
 };
 

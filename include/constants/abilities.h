@@ -351,7 +351,11 @@
 #define ABILITY_FORECAST_PRIORITY 320
 #define ABILITY_DRAGON_FLY 321
 
-#define ABILITIES_COUNT_ROGUE       322
+// Legends Z-A (ported from pokeemerald-expansion; upstream ids 319/320)
+#define ABILITY_AURA_GUARD 322
+#define ABILITY_SPECIAL_ORDER 323
+
+#define ABILITIES_COUNT_ROGUE       324
 
 #define IS_FORECAST_ABILITY(a) (a == ABILITY_FORECAST || a == ABILITY_FORECAST_PRIORITY)
 

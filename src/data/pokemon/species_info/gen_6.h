@@ -4812,6 +4812,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         ICON(ZygardeComplete, 1),
         .formChangeTable = sZygardeCompleteFormChangeTable,
     },
+
 #endif //P_FAMILY_ZYGARDE
 
 #if P_FAMILY_DIANCIE
