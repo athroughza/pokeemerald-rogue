@@ -242,7 +242,7 @@ u8 SpeciesToGen(u16 species)
 
         // Alternate forms
         case SPECIES_MEOWSTIC_FEMALE:
-            return 7;
+            return 6; // Introduced alongside male Meowstic in X/Y; Gen 7 here blocked female Espurr evolving in Gen 6 dexes
 
         case SPECIES_INDEEDEE_FEMALE:
             return 8;
