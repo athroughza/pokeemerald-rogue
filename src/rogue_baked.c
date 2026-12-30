@@ -195,6 +195,11 @@ u8 SpeciesToGen(u16 species)
     if(species >= SPECIES_GROWLITHE_HISUIAN && species <= SPECIES_DECIDUEYE_HISUIAN)
         return 8;
 
+    // Origin Dialga/Palkia sit inside the Gen 4 form range below but debuted in Legends Arceus,
+    // so they must be checked first (the switch further down was never reached for them)
+    if(species == SPECIES_DIALGA_ORIGIN || species == SPECIES_PALKIA_ORIGIN)
+        return 8;
+
     if(species >= SPECIES_BURMY_SANDY_CLOAK && species <= SPECIES_ARCEUS_FAIRY)
         return 4;
 
@@ -211,8 +216,7 @@ u8 SpeciesToGen(u16 species)
         case SPECIES_GIRATINA_ORIGIN:
             return 4;
 
-        case SPECIES_PALKIA_ORIGIN:
-        case SPECIES_DIALGA_ORIGIN:
+        case SPECIES_BASCULIN_WHITE_STRIPED: // Introduced in Legends Arceus
             return 8;
 
         case SPECIES_KYUREM_WHITE:
