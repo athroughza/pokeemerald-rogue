@@ -795,6 +795,7 @@ static const u16 sChimechoFormSpeciesIdTable[] = {
 static const u16 sAbsolFormSpeciesIdTable[] = {
     SPECIES_ABSOL,
     SPECIES_ABSOL_MEGA,
+    SPECIES_ABSOL_MEGA_Z,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ABSOL
@@ -939,6 +940,7 @@ static const u16 sLopunnyFormSpeciesIdTable[] = {
 static const u16 sGarchompFormSpeciesIdTable[] = {
     SPECIES_GARCHOMP,
     SPECIES_GARCHOMP_MEGA,
+    SPECIES_GARCHOMP_MEGA_Z,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GIBLE
@@ -947,6 +949,7 @@ static const u16 sGarchompFormSpeciesIdTable[] = {
 static const u16 sLucarioFormSpeciesIdTable[] = {
     SPECIES_LUCARIO,
     SPECIES_LUCARIO_MEGA,
+    SPECIES_LUCARIO_MEGA_Z,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_RIOLU
@@ -994,6 +997,15 @@ static const u16 sGiratinaFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GIRATINA
+
+#if P_FAMILY_HEATRAN
+static const u16 sHeatranFormSpeciesIdTable[] = {
+    SPECIES_HEATRAN,
+    SPECIES_HEATRAN_MEGA,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_HEATRAN
+
 
 #if P_FAMILY_SHAYMIN
 static const u16 sShayminFormSpeciesIdTable[] = {
@@ -1543,6 +1555,14 @@ static const u16 sWishiwashiFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_WISHIWASHI
 
+#if P_FAMILY_WIMPOD
+static const u16 sGolisopodFormSpeciesIdTable[] = {
+    SPECIES_GOLISOPOD,
+    SPECIES_GOLISOPOD_MEGA,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_WIMPOD
+
 #if P_FAMILY_TYPE_NULL
 static const u16 sSilvallyFormSpeciesIdTable[] = {
     SPECIES_SILVALLY_NORMAL,
@@ -1620,6 +1640,7 @@ static const u16 sMagearnaFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_MAGEARNA
+
 
 #if P_FAMILY_MELTAN
 static const u16 sMelmetalFormSpeciesIdTable[] = {
@@ -1996,9 +2017,20 @@ static const u16 sTatsugiriFormSpeciesIdTable[] = {
     SPECIES_TATSUGIRI_CURLY,
     SPECIES_TATSUGIRI_DROOPY,
     SPECIES_TATSUGIRI_STRETCHY,
+    SPECIES_TATSUGIRI_CURLY_MEGA,
+    SPECIES_TATSUGIRI_DROOPY_MEGA,
+    SPECIES_TATSUGIRI_STRETCHY_MEGA,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TATSUGIRI
+
+#if P_FAMILY_FRIGIBAX
+static const u16 sBaxcaliburFormSpeciesIdTable[] = {
+    SPECIES_BAXCALIBUR,
+    SPECIES_BAXCALIBUR_MEGA,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_FRIGIBAX
 
 #if P_FAMILY_GIMMIGHOUL
 static const u16 sGimmighoulFormSpeciesIdTable[] = {

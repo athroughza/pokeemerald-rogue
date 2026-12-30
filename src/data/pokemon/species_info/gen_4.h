@@ -2787,6 +2787,53 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         ICON(GarchompMega, 0),
         .isMegaEvolution = TRUE,
     },
+
+    [SPECIES_GARCHOMP_MEGA_Z] =
+    {
+        .baseHP        = 108,
+        .baseAttack    = 130,
+        .baseDefense   = 85,
+        .baseSpeed     = 151,
+        .baseSpAttack  = 141,
+        .baseSpDefense = 85,
+        .types = { TYPE_DRAGON, TYPE_DRAGON },
+        .catchRate = 45,
+        .expYield = 270,
+        .evYield_Attack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = { EGG_GROUP_MONSTER, EGG_GROUP_DRAGON },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("Garchomp"),
+        .cryId = CRY_GARCHOMP,
+        .natDexNum = NATIONAL_DEX_GARCHOMP,
+        .categoryName = _("Mach"),
+        .height = 19,
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 326,
+        .trainerOffset = 4,
+        .footprint = gMonFootprint_Garchomp,
+        .abilities = { ABILITY_LEVITATE, ABILITY_LEVITATE, ABILITY_LEVITATE },
+        .weight = 990,
+        .description = POKEDEX_DESC_STRING(
+            "Garchomp has gained a new Mega-Evolved\n"
+            "form. It flies around foes at Mach speed\n"
+            "and cuts them to shreds with its sinister\n"
+            "wing claws."),
+        FRONT_PIC(GarchompMegaZ, 64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_GarchompMegaZ,
+        BACK_PIC(GarchompMegaZ, 64, 64),
+        .backPicYOffset = 0,
+        PALETTES(GarchompMegaZ),
+        ICON(GarchompMegaZ, 0),
+        .formSpeciesIdTable = sGarchompFormSpeciesIdTable,
+        .formChangeTable = sGarchompFormChangeTable,
+        .isMegaEvolution = TRUE,
+    },
 #endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_GIBLE
 
@@ -2925,6 +2972,54 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
         PALETTES(LucarioMega),
         ICON(LucarioMega, 2),
+        .isMegaEvolution = TRUE,
+    },
+
+    [SPECIES_LUCARIO_MEGA_Z] =
+    {
+        .baseHP        = 70,
+        .baseAttack    = 100,
+        .baseDefense   = 70,
+        .baseSpeed     = 151,
+        .baseSpAttack  = 164,
+        .baseSpDefense = 70,
+        .types = { TYPE_FIGHTING, TYPE_STEEL },
+        .catchRate = 45,
+        .expYield = 184,
+        .evYield_Attack = 1,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = { EGG_GROUP_FIELD, EGG_GROUP_HUMAN_LIKE },
+        .bodyColor = BODY_COLOR_GRAY,
+        .speciesName = _("Lucario"),
+        .cryId = CRY_LUCARIO,
+        .natDexNum = NATIONAL_DEX_LUCARIO,
+        .categoryName = _("Aura"),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .footprint = gMonFootprint_Lucario,
+        .abilities = { ABILITY_AURA_GUARD, ABILITY_AURA_GUARD, ABILITY_AURA_GUARD },
+        .weight = 494,
+        .height = 13,
+        .description = POKEDEX_DESC_STRING(
+            "By completely cloaking itself in its aura,\n"
+            "Mega Lucario Z can parry all manner of\n"
+            "attacks, battling as if it were gracefully\n"
+            "dancing."),
+        FRONT_PIC(LucarioMegaZ, 64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_LucarioMegaZ,
+        BACK_PIC(LucarioMegaZ, 64, 64),
+        .backPicYOffset = 0,
+        PALETTES(LucarioMegaZ),
+        ICON(LucarioMegaZ, 0),
+        .formSpeciesIdTable = sLucarioFormSpeciesIdTable,
+        .formChangeTable = sLucarioFormChangeTable,
         .isMegaEvolution = TRUE,
     },
 #endif //P_MEGA_EVOLUTIONS
@@ -4086,6 +4181,56 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         ICON(Heatran, 0),
         .footprint = gMonFootprint_Heatran,
         LEARNSETS(Heatran),
+        .formSpeciesIdTable = sHeatranFormSpeciesIdTable,
+        .formChangeTable = sHeatranFormChangeTable,
+    },
+
+    [SPECIES_HEATRAN_MEGA] =
+    {
+        .baseHP        = 91,
+        .baseAttack    = 120,
+        .baseDefense   = 106,
+        .baseSpeed     = 67,
+        .baseSpAttack  = 175,
+        .baseSpDefense = 141,
+        .types = { TYPE_FIRE, TYPE_STEEL },
+        .expYield = 270,
+        .catchRate = 3,
+        .evYield_SpAttack = 3,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 10,
+        .friendship = 100,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .bodyColor = BODY_COLOR_BROWN,
+        .isLegendary = TRUE,
+        .speciesName = _("Heatran"),
+        .cryId = CRY_HEATRAN,
+        .natDexNum = NATIONAL_DEX_HEATRAN,
+        .categoryName = _("Lava Dome"),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 290,
+        .trainerOffset = 1,
+        .footprint = gMonFootprint_Heatran,
+        .abilities = { ABILITY_WATER_COMPACTION, ABILITY_WATER_COMPACTION, ABILITY_WATER_COMPACTION },
+        .weight = 5700,
+        .height = 28,
+        .description = POKEDEX_DESC_STRING(
+            "It's said that if it goes all out, it\n"
+            "can heat its body up to temperatures\n"
+            "over 1.8 million degrees Fahrenheit.\n"
+            "This heat keeps enemies at bay."),
+        FRONT_PIC(HeatranMega, 64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = sAnims_HeatranMega,
+        BACK_PIC(HeatranMega, 64, 64),
+        .backPicYOffset = 15,
+        PALETTES(HeatranMega),
+        ICON(HeatranMega, 0),
+        .formSpeciesIdTable = sHeatranFormSpeciesIdTable,
+        .formChangeTable = sHeatranFormChangeTable,
+        .isMegaEvolution = TRUE,
     },
 #endif //P_FAMILY_HEATRAN
 
@@ -4428,6 +4573,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .footprint = gMonFootprint_Darkrai,
         LEARNSETS(Darkrai),
     },
+
 #endif //P_FAMILY_DARKRAI
 
 #if P_FAMILY_SHAYMIN

@@ -1,8 +1,10 @@
 CXX ?= g++
 CC ?= gcc
 
-CXXFLAGS := -std=c++17 -O2 -Wall -Wno-switch -Wno-comment -Wno-unused-function
-CFLAGS := -std=c17 -O2 -Wall -Wno-switch -Wno-comment -Wno-unused-function
+# -O0: at -O2 the optimiser turns undefined behaviour in the shared bake helpers into an
+# endless loop (querybaker never finishes); unoptimised it runs in a few seconds.
+CXXFLAGS := -std=c++17 -O0 -Wall -Wno-switch -Wno-comment -Wno-unused-function
+CFLAGS := -std=c17 -O0 -Wall -Wno-switch -Wno-comment -Wno-unused-function
 
 ROOT_DIR ?= ../../../../
 DATA_SRC_SUBDIR ?= $(ROOT_DIR)src/data

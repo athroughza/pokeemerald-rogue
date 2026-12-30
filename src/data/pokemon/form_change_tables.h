@@ -469,6 +469,7 @@ static const struct FormChange sChimechoFormChangeTable[] = {
 #if P_FAMILY_ABSOL
 static const struct FormChange sAbsolFormChangeTable[] = {
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_ABSOL_MEGA, ITEM_ABSOLITE},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_ABSOL_MEGA_Z, ITEM_ABSOLITE_Z},
     {FORM_CHANGE_FAINT,                         SPECIES_ABSOL},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_ABSOL},
     {FORM_CHANGE_TERMINATOR},
@@ -659,6 +660,7 @@ static const struct FormChange sLopunnyFormChangeTable[] = {
 #if P_FAMILY_GIBLE
 static const struct FormChange sGarchompFormChangeTable[] = {
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_GARCHOMP_MEGA, ITEM_GARCHOMPITE},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_GARCHOMP_MEGA_Z, ITEM_GARCHOMPITE_Z},
     {FORM_CHANGE_FAINT,                         SPECIES_GARCHOMP},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_GARCHOMP},
     {FORM_CHANGE_TERMINATOR},
@@ -668,6 +670,7 @@ static const struct FormChange sGarchompFormChangeTable[] = {
 #if P_FAMILY_RIOLU
 static const struct FormChange sLucarioFormChangeTable[] = {
     {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_LUCARIO_MEGA, ITEM_LUCARIONITE},
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_LUCARIO_MEGA_Z, ITEM_LUCARIONITE_Z},
     {FORM_CHANGE_FAINT,                         SPECIES_LUCARIO},
     {FORM_CHANGE_END_BATTLE,                    SPECIES_LUCARIO},
     {FORM_CHANGE_TERMINATOR},
@@ -721,6 +724,16 @@ static const struct FormChange sGiratinaFormChangeTable[] = {
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_GIRATINA
+
+#if P_FAMILY_HEATRAN
+static const struct FormChange sHeatranFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_HEATRAN_MEGA, ITEM_HEATRANITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_HEATRAN},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_HEATRAN},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_HEATRAN
+
 
 #if P_FAMILY_SHAYMIN
 static const struct FormChange sShayminFormChangeTable[] = {
@@ -1148,6 +1161,15 @@ static const struct FormChange sWishiwashiFormChangeTable[] = {
 };
 #endif //P_FAMILY_WISHIWASHI
 
+#if P_FAMILY_WIMPOD
+static const struct FormChange sGolisopodFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_GOLISOPOD_MEGA, ITEM_GOLISOPITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_GOLISOPOD},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_GOLISOPOD},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_WIMPOD
+
 #if P_FAMILY_TYPE_NULL
 static const struct FormChange sSilvallyFormChangeTable[] = {
     {FORM_CHANGE_ITEM_HOLD, SPECIES_SILVALLY_NORMAL,   ITEM_NONE,            ABILITY_RKS_SYSTEM},
@@ -1269,6 +1291,8 @@ static const struct FormChange sNecrozmaDawnWingsFormChangeTable[] = {
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_NECROZMA
+
+
 
 #if P_FAMILY_MELTAN
 static const struct FormChange sMelmetalFormChangeTable[] =
@@ -1527,6 +1551,38 @@ static const struct FormChange sGlimmoraFormChangeTable[] = {
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_GLIMMET
+
+#if P_FAMILY_TATSUGIRI
+static const struct FormChange sTatsugiriCurlyFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TATSUGIRI_CURLY_MEGA, ITEM_TATSUGIRINITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_TATSUGIRI_CURLY},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TATSUGIRI_CURLY},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sTatsugiriDroopyFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TATSUGIRI_DROOPY_MEGA, ITEM_TATSUGIRINITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_TATSUGIRI_DROOPY},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TATSUGIRI_DROOPY},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sTatsugiriStretchyFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_TATSUGIRI_STRETCHY_MEGA, ITEM_TATSUGIRINITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_TATSUGIRI_STRETCHY},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_TATSUGIRI_STRETCHY},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_TATSUGIRI
+
+#if P_FAMILY_FRIGIBAX
+static const struct FormChange sBaxcaliburFormChangeTable[] = {
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_BAXCALIBUR_MEGA, ITEM_BAXCALIBRITE},
+    {FORM_CHANGE_FAINT,                         SPECIES_BAXCALIBUR},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_BAXCALIBUR},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_FRIGIBAX
 
 #if P_FAMILY_OGERPON
 static const struct FormChange sOgerponFormChangeTable[] = {

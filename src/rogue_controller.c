@@ -2399,25 +2399,11 @@ bool8 Rogue_IsItemEnabled(u16 itemId)
         if(itemId >= ITEM_HEALTH_MOCHI && itemId <= ITEM_FRESH_START_MOCHI)
             return FALSE;
 
-        // Always disable these megas, as they're not game ready yet
-        if(IS_MEGA_STONE(itemId))
-        {
-            switch (itemId)
-            {
-            case ITEM_ZYGARDITE:
-            case ITEM_HEATRANITE:
-            case ITEM_DARKRANITE:
-            case ITEM_ZERAORITE:
-            case ITEM_ABSOLITE_Z:
-            case ITEM_GARCHOMPITE_Z:
-            case ITEM_LUCARIONITE_Z:
-            case ITEM_GOLISOPITE:
-            case ITEM_MAGEARNITE:
-            case ITEM_BAXCALIBRITE:
-            case ITEM_TATSUGIRINITE:
-                return FALSE;
-            }
-        }
+        // These megas are intentionally not ported (no confirmed official ability yet),
+        // so their stones have nothing to evolve
+        if(itemId == ITEM_ZYGARDITE || itemId == ITEM_DARKRANITE || itemId == ITEM_ZERAORITE || itemId == ITEM_MAGEARNITE)
+            return FALSE;
+
 #endif
 
         if(Rogue_IsRunActive())
