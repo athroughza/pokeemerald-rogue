@@ -66,6 +66,9 @@
 #define ITEM6_ADD_EV       10
 #define ITEM6_SUBTRACT_EV -10
 #define ITEM6_ADD_ONE_EV    1
+// Rogue: vitamins and feathers give more EVs than in the main series (10 and 1)
+#define ITEM6_ADD_EV_VITAMIN 16
+#define ITEM6_ADD_EV_FEATHER 8
 #define ITEM6_RESET_EV      0
 
 // Used for GetItemEffectType.
