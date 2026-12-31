@@ -3,6 +3,7 @@
   "fonts": {
     "1_latin_rse": {
       "maxLineLength": 208,
+      "numLines": 2,
       "widths": {
         " ": 3,
         "À": 6,
@@ -178,6 +179,7 @@
 
     "1_latin_rse_items": {
       "maxLineLength": 106,
+      "numLines": 2,
       "widths": {
         " ": 3,
         "À": 6,
@@ -353,6 +355,7 @@
 
     "1_latin_rse_quest": {
       "maxLineLength": 100,
+      "numLines": 2,
       "widths": {
         " ": 3,
         "À": 6,
